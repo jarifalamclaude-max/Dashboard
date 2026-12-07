@@ -8,6 +8,7 @@ ESP32 board that monitors two 4S packs through an ADS1115, reads hull pressure f
 
 | Folder | What is inside |
 |---|---|
+| `kicad/Duburi_BatMon_v2_KiCad.zip` | Same v2 KiCad project as one zip: download, unzip, open the `.kicad_pro` |
 | `hardware/duburi_batmon_v2/` | Current KiCad 7 project (2 layers, 78.4 × 147 mm) |
 | `hardware/duburi_batmon_v1/` | First 2-layer version, kept for comparison |
 | `jlcpcb/` | Files to upload to JLCPCB: Gerber zip, BOM and CPL for SMT parts, full hand-solder BOM |
