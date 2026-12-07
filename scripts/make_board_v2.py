@@ -1,7 +1,7 @@
 import pcbnew, sys
 from pcbnew import VECTOR2I, FromMM
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/pcbgen/duburi_batmon_v2/duburi_batmon_v2.kicad_pcb"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/pcbgen/duburi_dashboard_v2/duburi_dashboard_v2.kicad_pcb"
 LIB = "/usr/share/kicad/footprints/"
 OX, OY = 100.0, 40.0
 ROW = 25.4
@@ -137,7 +137,7 @@ text("ADS1115 solder low", 51, 80.5, 1.0)
 text("BAT1 XT30, - pin NC", 47, 36.0, 1.0)
 text("BAT2 XT30, - pin NC", 47, 50.6, 1.0)
 text("BMP280", 19.5, 78.5, 1.0)
-text("BRACU Duburi batmon v2", 39, 136.5, 1.0, pcbnew.B_SilkS, True)
+text("BRACU Duburi Dashboard v2", 39, 136.5, 1.0, pcbnew.B_SilkS, True)
 text("GND", 28.0, 93.6, 0.9)
 text("3V3", 33.0, 93.6, 0.9)
 text("VS1", 66.5, 20.9, 0.9)

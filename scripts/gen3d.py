@@ -5,7 +5,7 @@ OX, OY = 100.0, 40.0
 W, H = 78.4, 147.0
 S = 10
 mm = pcbnew.ToMM
-b = pcbnew.LoadBoard('/home/claude/pcbgen/duburi_batmon_v2/duburi_batmon_v2.kicad_pcb')
+b = pcbnew.LoadBoard('/home/claude/pcbgen/duburi_dashboard_v2/duburi_dashboard_v2.kicad_pcb')
 OUTLINE = [(0, 0), (20, 0), (27, 7), (57.3, 7), (78.4, 28.2), (78.4, 118.8),
            (57.3, 140), (27, 140), (20, 147), (0, 147)]
 

@@ -1191,7 +1191,7 @@
     (stroke (width 0.15) (type default)) (layer "F.Fab") (tstamp d7eca55f-bff8-4948-a0e6-46e2d9016f16))
   (gr_line (start 179.4 98.9) (end 179.4 127.1)
     (stroke (width 0.15) (type default)) (layer "F.Fab") (tstamp e4a66386-4417-468a-95e6-a5c6ab52f562))
-  (gr_text "BRACU Duburi batmon v1" (at 139 176.5) (layer "B.SilkS") (tstamp cbef784d-32fb-4e70-b1bb-f48ce4bee08c)
+  (gr_text "BRACU Duburi Dashboard v1" (at 139 176.5) (layer "B.SilkS") (tstamp cbef784d-32fb-4e70-b1bb-f48ce4bee08c)
     (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
   )
   (gr_text "BAT1 XT30, - pin NC" (at 147 76) (layer "F.SilkS") (tstamp 0021bdbb-099f-471e-b0e7-02f8ad477206)

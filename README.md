@@ -1,4 +1,6 @@
-# BRACU Duburi – Battery Monitor PCB
+<p align="center"><img src="docs/duburi_logo.png" alt="BRACU Duburi" width="420"></p>
+
+# BRACU Duburi – Dashboard PCB
 
 ESP32 board that monitors two 4S packs through an ADS1115, reads hull pressure from a BMP280 and shows everything on two 2.0" ST7789 TFTs.
 
@@ -8,16 +10,16 @@ ESP32 board that monitors two 4S packs through an ADS1115, reads hull pressure f
 
 | Folder | What is inside |
 |---|---|
-| `kicad/Duburi_BatMon_v2_KiCad.zip` | Same v2 KiCad project as one zip: download, unzip, open the `.kicad_pro` |
-| `hardware/duburi_batmon_v2/` | Current KiCad 7 project (2 layers, 78.4 × 147 mm) |
-| `hardware/duburi_batmon_v1/` | First 2-layer version, kept for comparison |
+| `kicad/Duburi_Dashboard_v2_KiCad.zip` | Same v2 KiCad project as one zip: download, unzip, open the `.kicad_pro` |
+| `hardware/duburi_dashboard_v2/` | Current KiCad 7 project (2 layers, 78.4 × 147 mm) |
+| `hardware/duburi_dashboard_v1/` | First 2-layer version, kept for comparison |
 | `jlcpcb/` | Files to upload to JLCPCB: Gerber zip, BOM and CPL for SMT parts, full hand-solder BOM |
-| `docs/` | v1 review with marked faults, v2 render, 3D viewer (`docs/3d/index.html`) |
+| `docs/` | Team logo, v1 review with marked faults, v2 render, 3D viewer (`docs/3d/index.html`) |
 | `scripts/` | Python (KiCad pcbnew API) scripts that place, route, pour and check the board |
 
 ## Ordering at JLCPCB
 
-1. Upload `jlcpcb/Duburi_BatMon_v2_JLCPCB_gerbers.zip`.
+1. Upload `jlcpcb/Duburi_Dashboard_v2_JLCPCB_gerbers.zip`.
 2. Settings: 2 layers, FR-4, 1.6 mm, 1 oz copper, any color, HASL (lead-free fine). Minimum track and gap are 0.4 mm and minimum hole is 0.4 mm, so the cheapest process works.
 3. Board is larger than 100 × 100 mm, so it does not get the lowest promo price.
 4. Optional SMT assembly (top side only): upload `BOM_JLCPCB.csv` and `CPL_JLCPCB.csv`. Only R7, R8, C3–C6 are SMD; all are JLCPCB Basic parts. Everything else is through-hole and hand-soldered (`BOM_full_hand_solder.csv`).
@@ -34,6 +36,7 @@ See `docs/v1_review_marked.png` for the 10 marked faults.
 - 10 µF + 100 nF at each TFT socket.
 - Test points: GND, 3V3, VS1, VS2.
 - GND stitching vias; analog filter kept away from SPI.
+- BRACU Duburi logo on the silkscreen: large on the bottom, small on the front bottom-left tab.
 - Divider and filter resistors lie flat (1/4 W, 10.16 mm pitch) so they clear the TFT and ESP32 above.
 
 Controlled impedance is not needed: 40 MHz SPI over ≤ 150 mm is electrically short. The solid reference plane and series termination are what matter.
