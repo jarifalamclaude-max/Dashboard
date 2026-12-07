@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duburi battery monitor PCB</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clear engineering review, calm and exact
+   IDEA: a board on the bench under a lamp, turned in the hand
+   PICTURE: the real routed PCB in 3D, modules plugged in
+   COLOUR and TYPE: deep sea ground, sky and pink signals; Hanken Grotesk
+   LAYOUT: thin title bar, full-bleed 3D stage, control row, fact strip */
+:root{color-scheme:dark;--bg:#0a2540;--ink:#eaf4ff;--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(143,211,255,.22)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:18px max(4vw,16px) 10px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+h1{margin:0;font-weight:300;font-size:clamp(26px,4vw,40px);line-height:1.05;text-wrap:balance}
+.sub{color:var(--sky);font-size:15px}
+</style>
+<header><h1>Duburi battery monitor PCB</h1><span class="sub">78.4 × 147 mm · 2 layers · 18 nets · v2 · drag to turn, pinch or scroll to zoom</span></header>
+<style>
+.stage{position:relative;height:min(74vh,760px);min-height:420px;margin:0 max(4vw,16px);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#123a63 0%,#0a2540 70%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#tip{position:absolute;pointer-events:none;padding:6px 10px;border-radius:8px;background:rgba(5,20,36,.9);border:1px solid var(--line);font-size:14px;white-space:nowrap;transform:translate(-50%,-130%);opacity:0;transition:opacity .15s}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--sky);font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px max(4vw,16px)}
+.ctl button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#0f3156;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--sky);color:#06213a;border-color:var(--sky)}
+.ctl button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+</style>
+<div class="stage" id="stage"><div id="load">Loading 3D view…</div><div id="tip"></div></div>
+<div class="ctl" role="toolbar" aria-label="View">
+<button data-v="iso" aria-pressed="true">3D</button><button data-v="top" aria-pressed="false">Top</button><button data-v="bottom" aria-pressed="false">Bottom</button><button data-v="edge" aria-pressed="false">Connector edge</button>
+<button id="mods" aria-pressed="true">Modules on</button>
+</div>
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1px;background:var(--line);margin:4px max(4vw,16px) 28px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts div{background:var(--bg);padding:14px 16px}
+.facts b{display:block;font-weight:600;color:var(--sky);font-size:15px}
+.facts span{font-size:15px;color:#cfe3f7}
+.note{margin:0 max(4vw,16px) 32px;font-size:14px;color:#9fbad4}
+</style>
+<div class="facts">
+<div><b>Outside edge</b><span>BAT1 and BAT2 XT30 inputs and the ESP32 micro-USB all face the right edge, one housing wall.</span></div>
+<div><b>XT30 wiring</b><span>+ pin goes to R1/R3 (97.7 kΩ) right behind the connector. The − pin is not connected; ground comes only through the Pi USB.</span></div>
+<div><b>Stacking</b><span>TFTs and ESP32 sit on 8.5 mm female sockets. ADS1115 is soldered low. All six divider/filter resistors lie flat (1/4 W, 10.16 mm pitch) so they clear the modules above.</span></div>
+<div><b>v2 fixes</b><span>Bottom layer is an unbroken GND plane, signals on top with wider gaps, 33 Ω on SCK/MOSI, 10 µF + 100 nF at each TFT, test points GND / 3V3 / VS1 / VS2.</span></div>
+<div><b>Pins</b><span>SPI shared: SCK 18, MOSI 23, RST 16, DC 4, CS1 5, CS2 17. I2C: SDA 21, SCL 22. A0 = BAT1, A1 = BAT2.</span></div>
+</div>
+<p class="note">TFT screen contents are sample readouts. Module bodies are simplified shapes at typical sizes; measure yours before ordering.</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>const SCENE=__SCENE__;</script>
+<script>
+{
+const stage=document.getElementById('stage'),tip=document.getElementById('tip');
+document.getElementById('load').remove();
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputEncoding=THREE.sRGBEncoding;stage.prepend(R.domElement);
+const sc=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,1,2000);
+const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.target.set(0,4,0);
+sc.add(new THREE.HemisphereLight(0xdff2ff,0x0a2540,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.9);sun.position.set(-90,180,110);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-120,right:120,top:120,bottom:-120,near:10,far:500});sc.add(sun);
+const fill=new THREE.DirectionalLight(0x8fd3ff,0.35);fill.position.set(120,60,-140);sc.add(fill);
+const CX=39.2,CZ=73.5;
+const P=(x,y)=>[x-CX,y-CZ];
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:0},o));
+const mods=new THREE.Group();sc.add(mods);
+const pickable=[];
+function box(w,h,d,mat,x,y,z,parent=sc,info){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;if(info){m.userData.info=info;pickable.push(m)}parent.add(m);return m}
+function rect(x1,y1,x2,y2,h0,h1,mat,parent,info){const[a,b]=P((x1+x2)/2,(y1+y2)/2);return box(Math.abs(x2-x1),h1-h0,Math.abs(y2-y1),mat,a,(h0+h1)/2,b,parent,info)}
+const shape=new THREE.Shape();SCENE.outline.forEach(([x,y],i)=>i?shape.lineTo(x,-y):shape.moveTo(x,-y));
+SCENE.holes.forEach(([x,y,r])=>{const h=new THREE.Path();h.absarc(x,-y,r,0,Math.PI*2,true);shape.holes.push(h)});
+const tl=new THREE.TextureLoader();
+function tex(src){const t=tl.load(src);t.encoding=THREE.sRGBEncoding;t.repeat.set(1/78.4,1/147);t.offset.set(0,1);t.anisotropy=8;return t}
+const board=new THREE.Group();board.position.set(-CX,0,-CZ);sc.add(board);
+const core=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:1.6,bevelEnabled:false,curveSegments:16}),[M(0x0f5a33),M(0xc8b27a,{roughness:.9})]);
+core.rotation.x=-Math.PI/2;core.position.y=-1.6;core.castShadow=core.receiveShadow=true;board.add(core);
+const sg=new THREE.ShapeGeometry(shape,16);
+const topF=new THREE.Mesh(sg,M(0xffffff,{map:tex(SCENE.top),roughness:.45}));topF.rotation.x=-Math.PI/2;topF.position.y=.02;topF.receiveShadow=true;board.add(topF);
+const botF=new THREE.Mesh(sg,M(0xffffff,{map:tex(SCENE.bot),roughness:.45,side:THREE.BackSide}));botF.rotation.x=-Math.PI/2;botF.position.y=-1.62;board.add(botF);
+const C=Object.fromEntries(SCENE.comps.map(c=>[c.ref,c]));
+const bbox=r=>{const p=C[r].pads,xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);return[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]};
+const black=M(0x1b1d21,{roughness:.5}),gold=M(0xd9b45a,{metalness:.8,roughness:.3}),silver=M(0xc9ced6,{metalness:.85,roughness:.28});
+function socket(r,h,label){const[x1,y1,x2,y2]=bbox(r);rect(x1-1.27,y1-1.27,x2+1.27,y2+1.27,0,h,black,sc,label)}
+socket('J1',8.5,'J1 · ESP32 socket row A');socket('J2',8.5,'J2 · ESP32 socket row B');
+socket('J3',8.5,'J3 · TFT 1 socket');socket('J4',8.5,'J4 · TFT 2 socket');socket('J5',8.5,'J5 · BMP280 socket');socket('U1',2.5,'U1 · ADS1115 header (solder low)');
+function xt30(r){const[x1,y1,x2,y2]=bbox(r);const yc=(y1+y2)/2;const y=yellowBody(yc,r)}
+const yellow=M(0xf2c230,{roughness:.55});
+function yellowBody(yc,r){const g=rect(69.4,yc-5.65,78.9,yc+5.65,0,5.4,yellow,sc,`${r} · ${C[r].val} (+ to R${r=='J6'?1:3}, − not connected)`);
+ [[-2.5],[2.5]].forEach(([o])=>{const[a,b]=P(79.0,yc+o);box(.2,3,3,black,a,2.7,b)});
+ const[a,b]=P(66.6,yc);box(5.6,1.2,9,yellow,a,.6,b)}
+xt30('J6');xt30('J7');
+const resBody=M(0xd7bf8b,{roughness:.7}),capBody=M(0xe2742a,{roughness:.5}),wire=M(0xbfc5cc,{metalness:.9,roughness:.3});
+function cyl(r1,h,mat,x,y,z,rx=0,rz=0,info){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r1,h,20),mat);m.position.set(x,y,z);m.rotation.set(rx,0,rz);m.castShadow=true;if(info){m.userData.info=info;pickable.push(m)}sc.add(m);return m}
+function resistor(r){const[p1,p2]=C[r].pads;const[a,b]=P(...p1),[c,d]=P(...p2);const mx=(a+c)/2,mz=(b+d)/2,L=Math.hypot(c-a,d-b),ang=-Math.atan2(d-b,c-a);
+ const body=cyl(1.25,6.3,resBody,mx,1.45,mz,0,Math.PI/2,`${r} · ${C[r].val} (flat, 1/4 W)`);body.rotation.y=ang;
+ const w=cyl(.25,L,wire,mx,1.45,mz,0,Math.PI/2);w.rotation.y=ang;
+ cyl(.25,1.45,wire,a,.72,b);cyl(.25,1.45,wire,c,.72,d)}
+const smdBlack=M(0x2a2a2a,{roughness:.6}),smdTan=M(0xb58b5a,{roughness:.6});
+function smd(r,mat){const[p1,p2]=C[r].pads;const[a,b]=P(...p1),[c,d]=P(...p2);const mx=(a+c)/2,mz=(b+d)/2;const vert=Math.abs(d-b)>Math.abs(c-a);
+ box(vert?1.3:2.0,.6,vert?2.0:1.3,mat,mx,.3,mz,sc,`${r} · ${C[r].val}`)}
+function cap(r){const[p1,p2]=C[r].pads;const[a,b]=P(...p1),[c,d]=P(...p2);const mx=(a+c)/2,mz=(b+d)/2;
+ const m=cyl(1.6,1.4,capBody,mx,4.2,mz,Math.PI/2,0,`${r} · ${C[r].val}`);m.rotation.z=Math.atan2(d-b,c-a)+Math.PI/2;m.rotation.order='ZXY';
+ cyl(.22,2.8,wire,a,1.4,b);cyl(.22,2.8,wire,c,1.4,d)}
+['R1','R2','R3','R4','R5','R6'].forEach(resistor);['C1','C2'].forEach(cap);['R7','R8'].forEach(r=>smd(r,smdBlack));['C3','C4','C5','C6'].forEach(r=>smd(r,smdTan));
+const ESPH=11;
+rect(27.6,58.9,79.4,87.1,ESPH,ESPH+1.6,M(0x15171b),mods,'ESP32 DOIT DevKit V1');
+rect(27.6,64,33.8,82,ESPH+1.6,ESPH+1.7,M(0x2a6b45),mods);
+rect(33.8,64,51.6,82,ESPH+1.6,ESPH+4.6,silver,mods,'ESP32-WROOM-32 shield');
+rect(74.4,69.6,80.2,76.6,ESPH+1.6,ESPH+4.4,silver,mods,'Micro-USB, faces the board edge');
+rect(58,70,63,75,ESPH+1.6,ESPH+2.6,black,mods);rect(65,63,69,66,ESPH+1.6,ESPH+2.8,black,mods);
+[[71,62],[71,82.5]].forEach(([x,y])=>{rect(x,y,x+3,y+2.6,ESPH+1.6,ESPH+3.2,silver,mods)});
+['J1','J2'].forEach(r=>{const[x1,y1,x2,y2]=bbox(r);rect(x1-1.27,y1-1.27,x2+1.27,y2+1.27,8.5,ESPH,black,mods)});
+function screen(lines,accent){const cv=document.createElement('canvas');cv.width=512;cv.height=384;const g=cv.getContext('2d');
+ g.fillStyle='#04070c';g.fillRect(0,0,512,384);g.fillStyle=accent;g.font='600 34px Hanken Grotesk, sans-serif';g.fillText(lines[0],28,64);
+ g.fillStyle='#eaf4ff';g.font='300 96px Hanken Grotesk, sans-serif';g.fillText(lines[1],28,190);
+ g.fillStyle='#8fd3ff';g.font='400 34px Hanken Grotesk, sans-serif';g.fillText(lines[2],28,262);g.fillText(lines[3],28,316);
+ g.fillStyle='rgba(255,255,255,.4)';g.font='400 22px Hanken Grotesk, sans-serif';g.fillText('sample readout',28,362);
+ const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;return t}
+function tft(r,y1,lines,accent){const[x0]=bbox(r);const H0=11;
+ rect(1.5,y1,64.5,y1+36,H0,H0+1.6,M(0x1d4fbf,{roughness:.5}),mods,`${r=='J3'?'TFT 1':'TFT 2'} · 2.0 in ST7789`);
+ rect(9.5,y1+.3,60.7,y1+35.7,H0+1.6,H0+3.6,M(0x0d0f12,{roughness:.3}),mods);
+ const scr=new THREE.Mesh(new THREE.PlaneGeometry(40.8,30.6),new THREE.MeshBasicMaterial({map:screen(lines,accent)}));
+ scr.rotation.x=-Math.PI/2;const[a,b]=P(35.1,y1+18);scr.position.set(a,H0+3.62,b);mods.add(scr);
+ const[bx1,by1,bx2,by2]=bbox(r);rect(bx1-1.27,by1-1.27,bx2+1.27,by2+1.27,8.5,H0,black,mods)}
+tft('J3',14.5,['BAT1 · XT30','16.68 V','BAT2  16.71 V','pp 0.012 V'],'#ff5c8a');
+tft('J4',95.5,['HULL','1013.9 hPa','29.0 °C','leak: none'],'#8fd3ff');
+rect(13.5,60.7,26.3,76.2,11,12.6,M(0x6a2fb3),mods,'BMP280 · I2C 0x76');rect(17,66,19.5,68.5,12.6,13.5,silver,mods);
+{const[x1,y1,x2,y2]=bbox('J5');rect(x1-1.27,y1-1.27,x2+1.27,y2+1.27,8.5,11,black,mods)}
+rect(37.4,64.6,65.4,82.4,2.5,4.1,M(0x2b3fbf),sc,'ADS1115 · 0x48, soldered low under the ESP32');rect(49,72,52,75,4.1,5,black,sc);
+const views={iso:[128,128,155],top:[0,235,.01],bottom:[0,-235,.01],edge:[190,70,0]};
+function go(v){const p=views[v];cam.position.set(...p);ctl.target.set(0,v=='edge'?6:3,0);cam.up.set(0,1,0);if(v=='top'||v=='bottom')cam.up.set(0,0,-1);ctl.update();
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))}
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+const mb=document.getElementById('mods');mb.addEventListener('click',()=>{mods.visible=!mods.visible;mb.setAttribute('aria-pressed',mods.visible);mb.textContent=mods.visible?'Modules on':'Modules off'});
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();
+function pick(e){const r=stage.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);
+ const hit=ray.intersectObjects(pickable.filter(m=>m.parent.visible),false)[0];
+ if(hit){tip.textContent=hit.object.userData.info;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.style.opacity=1}else tip.style.opacity=0}
+R.domElement.addEventListener('pointermove',pick);R.domElement.addEventListener('pointerdown',pick);R.domElement.addEventListener('pointerleave',()=>tip.style.opacity=0);
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();go('iso');
+(function loop(){requestAnimationFrame(loop);ctl.update();R.render(sc,cam)})();
+}
+</script>
+</body></html>
