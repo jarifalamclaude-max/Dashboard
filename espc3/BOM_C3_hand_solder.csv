@@ -1,0 +1,15 @@
+Ref,Qty,Value,Footprint,Note
+U2,1,ESP32-C3 SuperMini,2x 1x08 female header 2.54 mm,"Rows 15.24 mm (0.6 in) apart, USB-C toward board edge"
+"J1,J2",2,1x08 female header 2.54 mm,8.5 mm tall,Sockets for the SuperMini
+"J3,J4",2,1x08 female header 2.54 mm,8.5 mm tall,"ST7789 2.0in TFT; TFT2 is mounted turned 180 deg"
+J5,1,1x06 female header 2.54 mm,8.5 mm tall,GY-BMP280
+U1,1,1x10 male header 2.54 mm,ADS1115 module soldered low,
+"J6,J7",2,AMASS XT30PW-M,Right-angle PCB XT30 male,"+ = round pad, - = square pad (not connected)"
+"R1,R3",2,97.7k 1%,Axial 1/4W flat 10.16 mm,Divider top (battery side)
+"R2,R4",2,9.77k 1%,Axial 1/4W flat 10.16 mm,Divider bottom to GND
+R5,1,10k,Axial 1/4W flat 10.16 mm,Series into ADS1115 A0
+R6,1,10k,Axial 1/4W flat 7.62 mm,Series into ADS1115 A1
+"C1,C2",2,1uF X7R,Ceramic THT 2.5 mm,Divider filter
+"C3,C5",2,10uF,Ceramic THT 2.5 mm (5 mm disc),TFT bulk decoupling
+"C4,C6",2,100nF,Ceramic THT 2.5 mm,TFT decoupling
+"H1,H2",2,M3,Mounting hole,
