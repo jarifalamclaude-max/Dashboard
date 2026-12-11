@@ -14,6 +14,7 @@ Same job as the main board (two battery voltages through an ADS1115, BMP280 pres
 | `Duburi_Dashboard_C3_1layer_KiCad.zip` | KiCad 7 project (unzip, open the `.kicad_pro`) |
 | `duburi_dashboard_c3.kicad_pcb` / `.kicad_pro` | Same project, loose files |
 | `BOM_C3_hand_solder.csv` | Parts list (all through-hole) |
+| `print/` | Make it at home: toner-transfer PDF (1:1, no mirror), placement guide, step-by-step guide |
 | `make_board_c3.py`, `route4.py`, `apply4.py`, `fixsilk_c3.py` | Scripts that place, route and check the board |
 
 ## Ordering at JLCPCB
