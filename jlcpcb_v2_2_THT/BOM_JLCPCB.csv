@@ -1,0 +1,12 @@
+Comment,Designator,Footprint,JLCPCB Part #
+100k 1% 1/4W metal film axial,"R1,R3",Axial DIN0207 P10.16,C58597
+10k 1% 1/4W metal film axial,"R2,R4,R5,R6",Axial DIN0207 P10.16,C57436
+33R 1% 1/8W metal film axial,"R7,R8",Axial DIN0204 P5.08,C119146
+1uF 50V X7R leaded MLCC,"C1,C2",Radial P2.54,C5632434
+10uF 25V X7R leaded MLCC,"C3,C5",Radial P2.54,C1499158
+100nF 50V X7R leaded MLCC,"C4,C6",Radial P2.54,C5632430
+Female header 1x15 2.54mm 8.5mm,"J1,J2",PinSocket 1x15,C124408
+Female header 1x08 2.54mm 8.5mm,"J3,J4",PinSocket 1x08,C27438
+Female header 1x06 2.54mm 8.5mm,J5,PinSocket 1x06,C40877
+Pin header 1x10 2.54mm (ADS1115),U1,PinHeader 1x10,C57369
+AMASS XT30PW-M right angle,"J6,J7",XT30PW-M THT,C431092
