@@ -10,8 +10,8 @@ ESP32 board that monitors two 4S packs through an ADS1115, reads hull pressure f
 
 | Folder | What is inside |
 |---|---|
-| `kicad/Duburi_Dashboard_v2_KiCad.zip` | Same v2 KiCad project as one zip: download, unzip, open the `.kicad_pro` |
-| `hardware/duburi_dashboard_v2/` | Current KiCad 7 project (2 layers, 78.4 × 147 mm) |
+| `kicad/Duburi_Dashboard_v2_1_KiCad.zip` | Same v2.1 KiCad project as one zip: download, unzip, open the `.kicad_pro` |
+| `hardware/duburi_dashboard_v2_1/` | Current KiCad 7 project, v2.1 (2 layers, 78.4 × 147 mm). Battery 2 goes to ADS1115 A2 |
 | `hardware/duburi_dashboard_v1/` | First 2-layer version, kept for comparison |
 | `jlcpcb/` | Files to upload to JLCPCB: Gerber zip, BOM and CPL for SMT parts, full hand-solder BOM |
 | `docs/` | Team logo, v1 review with marked faults, v2 render, 3D viewer (`docs/3d/index.html`) |
@@ -19,11 +19,15 @@ ESP32 board that monitors two 4S packs through an ADS1115, reads hull pressure f
 
 ## Ordering at JLCPCB
 
-1. Upload `jlcpcb/Duburi_Dashboard_v2_JLCPCB_gerbers.zip`.
+1. Upload `jlcpcb/Duburi_Dashboard_v2_1_JLCPCB_gerbers.zip`.
 2. Settings: 2 layers, FR-4, 1.6 mm, 1 oz copper, any color, HASL (lead-free fine). Minimum track and gap are 0.4 mm and minimum hole is 0.4 mm, so the cheapest process works.
 3. Board is larger than 100 × 100 mm, so it does not get the lowest promo price.
 4. Optional SMT assembly (top side only): upload `BOM_JLCPCB.csv` and `CPL_JLCPCB.csv`. Only R7, R8, C3–C6 are SMD; all are JLCPCB Basic parts. Everything else is through-hole and hand-soldered (`BOM_full_hand_solder.csv`).
 5. Check part placement in JLCPCB's preview before paying.
+
+## v2.1
+
+Same board as v2 with battery 2 moved from ADS1115 A1 to A2 to match `dashboard9_A2`. R5/R6 are 10k.
 
 ## v2 changes from v1
 
@@ -44,7 +48,7 @@ Controlled impedance is not needed: 40 MHz SPI over ≤ 150 mm is electrically s
 ## Pins (firmware unchanged)
 
 SPI shared by both TFTs: SCK 18, MOSI 23, RST 16, DC 4, CS1 5, CS2 17.
-I2C: SDA 21, SCL 22. ADS1115 A0 = BAT1, A1 = BAT2, ADDR to GND (0x48).
+I2C: SDA 21, SCL 22. ADS1115 A0 = BAT1 (SBC), A2 = BAT2 (THRUSTERS), ADDR to GND (0x48). Firmware: `firmware/dashboard9_A2/`.
 
 ## Before ordering, check
 
