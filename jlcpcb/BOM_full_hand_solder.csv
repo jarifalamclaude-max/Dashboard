@@ -10,5 +10,5 @@ Ref,Qty,Value,Footprint,Note
 "J3,J4",2,1x08 female header 2.54 mm,8.5 mm tall,ST7789 2.0in TFT
 J5,1,1x06 female header 2.54 mm,8.5 mm tall,GY-BMP280
 U1,1,1x10 male header 2.54 mm,ADS1115 module soldered low,
-"J6,J7",2,AMASS XT30PW-M,Right-angle PCB XT30 male,"+ = round pad, - = square pad (NC)"
+"J6,J7",2,AMASS XT30PW-M (C431092),Right-angle PCB XT30 male,"JLCPCB assembles these (in BOM_JLCPCB). + = round pad, - = square pad (NC)"
 "TP1-TP4",4,Test point / 0.7 mm hole,,"GND, 3V3, VS1, VS2"
