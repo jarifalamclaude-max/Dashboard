@@ -15,3 +15,9 @@ JLCPCB upload:
 4. In the preview, check every part sits on its holes (THT parts can show rotated; fix with rotate/move).
 
 Test points TP1–TP4 are just holes, no part.
+
+## BMP280 I2C on its own lines (2026-12-17)
+The BMP280 SDA/SCL now run on their own traces straight to the ESP32 pins (D21 SDA, D22 SCL).
+They meet the ADS1115 lines only inside the ESP32 pad, never at a junction on the board or at the ADS1115 header.
+See `BMP_I2C_route_v2_2.png`. Same change on v2.1 (`jlcpcb/BMP_I2C_route_v2_1.png`).
+Rebuild: `bmp_plan.py` -> `bmp_apply_text.py` -> `route_bmp.py` (in `scripts/`).
