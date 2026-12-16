@@ -69,16 +69,16 @@ place("Connector_PinHeader_2.54mm", "PinHeader_1x10_P2.54mm_Vertical", "U1", "AD
 RV = ("Resistor_THT", "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 CD = ("Capacitor_THT", "C_Disc_D3.0mm_W1.6mm_P2.50mm")
 place(*RV, "R5", "10k", 66.5, 63.5, -90, {"1": "VS1", "2": "ADC0"})
-place(*RV, "R2", "9.77k", 69.6, 63.5, -90, {"1": "VS1", "2": "GND"})
+place(*RV, "R2", "10k", 69.6, 63.5, -90, {"1": "VS1", "2": "GND"})
 place(*CD, "C1", "1uF X7R", 68.05, 76.6, -90, {"1": "VS1", "2": "GND"})
 place(*RV, "R6", "10k", 72.7, 63.5, -90, {"1": "VS2", "2": "ADC1"})
-place(*RV, "R4", "9.77k", 75.8, 63.5, -90, {"1": "VS2", "2": "GND"})
+place(*RV, "R4", "10k", 75.8, 63.5, -90, {"1": "VS2", "2": "GND"})
 place(*CD, "C2", "1uF X7R", 74.25, 76.6, -90, {"1": "VS2", "2": "GND"})
 XT = ("Connector_AMASS", "AMASS_XT30PW-M_1x02_P2.50mm_Horizontal")
-place(*XT, "J6", "BAT1 XT30", 65.3, 38.2, -90, {"2": "BAT1_RAW"})
-place(*XT, "J7", "BAT2 XT30", 65.3, 52.8, -90, {"2": "BAT2_RAW"})
-place(*RV, "R1", "97.7k", 49.5, 33.2, 0, {"1": "VS1", "2": "BAT1_RAW"})
-place(*RV, "R3", "97.7k", 49.5, 47.8, 0, {"1": "VS2", "2": "BAT2_RAW"})
+place(*XT, "J6", "BAT1 XT30", 65.3, 52.8, -90, {"2": "BAT1_RAW"})   # right (USB) edge, just above the ESP32
+place(*XT, "J7", "BAT2 XT30", 65.3, 98.2, -90, {"2": "BAT2_RAW"})   # right (USB) edge, just below the ESP32
+place(*RV, "R1", "100k", 49.5, 47.8, 0, {"1": "VS1", "2": "BAT1_RAW"})   # next to J6
+place(*RV, "R3", "100k", 49.5, 93.2, 0, {"1": "VS2", "2": "BAT2_RAW"})   # next to J7
 
 
 RS = ("Resistor_THT", "R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal")
@@ -133,8 +133,8 @@ text("TFT 1  (8.5 mm socket)", 30, 46.5)
 text("TFT 2  (8.5 mm socket)", 30, 127.5)
 text("ESP32 DevKit V1   USB >", 53, 89.6, 1.0)
 text("ADS1115 solder low", 51, 80.5, 1.0)
-text("BAT1 XT30, - pin NC", 47, 36.0, 1.0)
-text("BAT2 XT30, - pin NC", 47, 50.6, 1.0)
+text("BAT1 XT30, - pin NC", 47, 50.6, 1.0)
+text("BAT2 XT30, - pin NC", 47, 96.0, 1.0)
 text("BMP280", 19.5, 78.5, 1.0)
 text("BRACU Duburi Dashboard v2.2 THT", 39, 136.5, 1.0, pcbnew.B_SilkS, True)
 text("GND", 28.0, 93.6, 0.9)

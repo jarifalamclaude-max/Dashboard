@@ -68,7 +68,7 @@ def place(layer, x0, y0, width, mirror):
     return n, width * H0 / W0
 
 # back: big logo in the free area under the ESP32 / above H2
-nb, hb = place(pcbnew.B_SilkS, 14.0, 93.6, 55.0, True)
+nb, hb = place(pcbnew.B_SilkS, 18.7, 30.5, 41.0, True)   # back logo in the pad-free area under TFT1
 # front: small logo on the bottom-left tab, below TFT2
 nf, hf = place(pcbnew.F_SilkS, 1.5, 135.5, 18.0, False)
 pcbnew.SaveBoard(BOARD, b)

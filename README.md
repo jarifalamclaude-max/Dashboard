@@ -53,7 +53,8 @@ I2C: SDA 21, SCL 22. ADS1115 A0 = BAT1 (SBC), A2 = BAT2 (THRUSTERS), ADDR to GND
 ## Before ordering, check
 
 - XT30 polarity: round pad is +, square pad is − and not connected (ground comes only through the Pi USB).
+- XT30 position: both on the ESP32 USB edge, BAT1 above the ESP32 and BAT2 below it.
 - ESP32 header row spacing is 25.4 mm on your DevKit.
 - TFT pin order: GND, VCC, SCL, SDA, RES, DC, CS, BLK.
-- R5/R6: 1k on the board; 10k is recommended (same footprint) to limit fault current into the ADS1115.
+- R5/R6: 10k (limits fault current into the ADS1115).
 - Recalibrate `V_GAIN` after assembly.
