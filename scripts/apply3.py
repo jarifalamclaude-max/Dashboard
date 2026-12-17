@@ -20,7 +20,7 @@ def add_via(p, net):
 for net, p in d["vias"]:
     add_via(p, b.FindNet(net))
 
-OUTLINE = [(0, 0), (20, 0), (27, 7), (57.3, 7), (78.4, 28.2), (78.4, 118.8), (57.3, 140), (27, 140), (20, 147), (0, 147)]
+OUTLINE = [(0, 7), (57.3, 7), (78.4, 28.2), (78.4, 118.8), (57.3, 140), (0, 140)]
 HOLES = [(45, 25), (45, 122)]
 from matplotlib.path import Path
 poly = Path(OUTLINE)

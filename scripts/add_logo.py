@@ -70,6 +70,6 @@ def place(layer, x0, y0, width, mirror):
 # back: big logo in the free area under the ESP32 / above H2
 nb, hb = place(pcbnew.B_SilkS, 18.7, 30.5, 41.0, True)   # back logo in the pad-free area under TFT1
 # front: small logo on the bottom-left tab, below TFT2
-nf, hf = place(pcbnew.F_SilkS, 1.5, 135.5, 18.0, False)
+nf, hf = place(pcbnew.F_SilkS, 30.2, 7.9, 18.0, False)   # front logo: centred on the top edge, visible above TFT1
 pcbnew.SaveBoard(BOARD, b)
 print("back polys", nb, "h", round(hb, 2), "front polys", nf, "h", round(hf, 2))

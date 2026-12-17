@@ -97,8 +97,7 @@ for ref, (hx, hy) in {"H1": (45, 25), "H2": (45, 122)}.items():
     h = place("MountingHole", "MountingHole_3.2mm_M3", ref, "M3", hx, hy, 0, {})
     h.Reference().SetVisible(False)
 
-outline = [(0, 0), (20, 0), (27, 7), (57.3, 7), (78.4, 28.2), (78.4, 118.8),
-           (57.3, 140), (27, 140), (20, 147), (0, 147)]
+outline = [(0, 7), (57.3, 7), (78.4, 28.2), (78.4, 118.8), (57.3, 140), (0, 140)]
 
 def seg(layer, a, b, w=0.1):
     s = pcbnew.PCB_SHAPE(board)
