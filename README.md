@@ -58,3 +58,6 @@ I2C: SDA 21, SCL 22. ADS1115 A0 = BAT1 (SBC), A2 = BAT2 (THRUSTERS), ADDR to GND
 - TFT pin order: GND, VCC, SCL, SDA, RES, DC, CS, BLK.
 - R5/R6: 10k (limits fault current into the ADS1115).
 - Recalibrate `V_GAIN` after assembly.
+
+## Pixhawk version
+A 138 x 131.5 mm board with a cutout for a Pixhawk 2.4.8 in the middle, TFTs on both sides, ESP32/ADS1115/BMP280 along the bottom. Files: `hardware/duburi_dashboard_pixhawk/`, `jlcpcb_pixhawk/`, `kicad/Dashboard_Pixhawk_KiCad.zip`.
